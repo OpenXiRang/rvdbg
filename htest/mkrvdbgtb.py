@@ -270,6 +270,7 @@ import RegIf::*;
 import Dm::*;
 import Dtm::*;
 import Rvdbg::*;
+import JtagMaster::*;
 
 typedef enum { OpReset, OpIr, OpDr, OpPair, OpPoll, OpPin, OpHalf, OpEnd } OpKind deriving (Bits, Eq);
 
@@ -309,6 +310,24 @@ module mkRvdbg@L@Tb(Empty);
   Reg#(Bool)                    mmV    <- mkReg(False);
   Reg#(RegRsp#(32))             mmR    <- mkReg(RegRsp { rdata: 0, err: False });
   Reg#(Bool)                    badHw  <- mkReg(False);
+  JtagMasterIfc                 jm     <- mkJtagMaster;
+  Reg#(Bit#(2))                 jmStep <- mkReg(0);
+  rule feedJm;
+    jm.pins.tdo(jm.pins.tdi);
+  endrule
+  rule checkJm (jmStep < 3);
+    if (jmStep == 0) begin
+      if (swdHeaderParity(4'b1010) != 1'b0 || swdHeaderParity(4'b1011) != 1'b1 || swdDataParity(32'hA5A5_0001) != 1'b1)
+        badHw <= True;
+      jm.tmsReset(4);
+      jmStep <= 1;
+    end else if (jmStep == 1 && !jm.busy) begin
+      jm.swdToJtag(4);
+      jmStep <= 2;
+    end else if (jmStep == 2 && !jm.busy) begin
+      jmStep <= 3;
+    end
+  endrule
 
   Wire#(Bool)            rqV <- mkBypassWire;
   Wire#(RegReq#(16, 32)) rq  <- mkBypassWire;

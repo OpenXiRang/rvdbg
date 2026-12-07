@@ -1,6 +1,6 @@
 name: rvdbg
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang:
 - bsv
@@ -66,91 +66,3 @@ emit:
     type: DmCore
 deps:
   hwcore: ^0.1
-area:
-  # bank 只决定 IDCODE 里四位常数（续码个数模 16），综合成固定接法：两个格点只差 3.08 µm²（0.11%），在映射噪声里。
-  # 基线取两点里大的那个，保住「恒为高估」；bank 本身写进 test.noarea
-  base:
-    fixed: 2920.4
-  params:
-    maker:
-      points:
-        '0': 0.0
-        '126': -33.32
-    part:
-      points:
-        '0': 0.0
-        '65535': 43.4
-    rev:
-      points:
-        '0': 0.0
-        '15': -10.36
-  margin: 0.0
-  model: points-additive
-  error:
-    bound: 0.0
-    sign: over
-    note: first measured by ran recal --init at the range ends and the default 
-      of each parameter; the margin is the worst underestimate at 4 off-grid 
-      probes
-  measured:
-  - at:
-      bank: 0
-      maker: 0
-      part: 0
-      rev: 0
-    um2: 2920.4
-  - at:
-      bank: 127
-      maker: 0
-      part: 0
-      rev: 0
-    um2: 2917.32
-  - at:
-      bank: 0
-      maker: 126
-      part: 0
-      rev: 0
-    um2: 2887.08
-  - at:
-      bank: 0
-      maker: 0
-      part: 65535
-      rev: 0
-    um2: 2963.8
-  - at:
-      bank: 0
-      maker: 0
-      part: 0
-      rev: 15
-    um2: 2910.04
-  - at:
-      bank: 63
-      maker: 0
-      part: 0
-      rev: 0
-    um2: 2917.32
-  - at:
-      bank: 0
-      maker: 63
-      part: 0
-      rev: 0
-    um2: 2873.64
-  - at:
-      bank: 0
-      maker: 0
-      part: 32767
-      rev: 0
-    um2: 2906.12
-  - at:
-      bank: 0
-      maker: 0
-      part: 0
-      rev: 7
-    um2: 2898.28
-  corner:
-    tool: ecc
-    pdk: ics55
-    freq_mhz: 100
-    measured: '2026-09-16'
-    toolchain: bsc 2026.01 · yosys 0.68+195 · ecc 0.1.0a11
-    gen_digest: sha256:975f711ee4b4359e

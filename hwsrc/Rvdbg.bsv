@@ -8,6 +8,7 @@ import RegIf::*;
 import Jep106::*;
 import Dm::*;
 import Dtm::*;
+import JtagMaster::*;
 
 // 息壤生成的中立顶层只 import 这个包，引脚类型 Jtag、DmCore 定义在 Dtm、Dm 里，import 不会转出，
 // 要在这里再导出一次（BSV_lang.tex「Export」：一有 export 语句就只导出列出来的，所以本包自己的也要列）
@@ -18,6 +19,11 @@ export RvdbgCore(..);
 export RvdbgIfc(..);
 export mkRvdbgOf;
 export mkRvdbg;
+export JtagHostPins(..);
+export JtagMasterIfc(..);
+export mkJtagMaster;
+export swdHeaderParity;
+export swdDataParity;
 
 typedef struct {
   Bit#(0) none;
