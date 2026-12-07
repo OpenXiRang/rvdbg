@@ -1,53 +1,43 @@
-# rvdbg
+<div align="center">
 
-External debug for a RISC-V hart: a Debug Module and a JTAG Debug Transport Module.
+<h1>rvdbg</h1>
 
-![maturity](https://img.shields.io/badge/maturity-simulated-yellow) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<img alt="lang" src="https://img.shields.io/badge/lang-BSV+BH-4C6A92?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Part of the [Tape-Out](https://github.com/Tape-Out) IP library: Bluespec IP over the
-bus-neutral contracts in [`hwcore`](https://github.com/Tape-Out/hwcore), assembled by
-[`xirang`](https://github.com/Tape-Out/xirang). Maturity runs `planned` -> `simulated` ->
-`fpga-proven` -> `asic-ready` -> `silicon-proven`.
+<sub>A Debug Module with a JTAG Debug Transport Module for one RISC-V hart.</sub>
 
-## Status
+</div>
 
-Simulated. The Debug Module and the JTAG DTM work together in simulation against a behavioural hart model. The `debug` feature of [`hart`](https://github.com/Tape-Out/hart) that answers them is still to come.
+<hr>
 
-Behaviour follows chapters 3 and 6 of the RISC-V Debug Specification 1.0 (ratified 2025-02-21).
+<h3>Configuration</h3>
 
-| Port | Who uses it | Content |
-| :-- | :-- | :-- |
-| `jtag` | the debugger | `tck`, `tms`, `tdi`, `tdo`; a 5-bit IR with IDCODE (0x01), `dtmcs` (0x10) and `dmi` (0x11), every other instruction selects BYPASS |
-| `core.haltreq`, `core.resumereq` | the hart | halt and resume requests as levels |
-| `core.status` | the hart | whether the hart is halted, every cycle |
-| `core.regs` | the hart | Access Register: the address is `regno`, the data is `data0`; an error answer means the hart does not have that register |
-| `core.mem` | the hart | Access Memory: the address is `data1`, the data is `data0`; an error answer is a bus error |
-| `core.ndmreset` | the platform | reset for everything except the Debug Module |
+<div align="center">
+<table>
+<tr><th align="center" valign="middle"><small>Knob</small></th><th align="center" valign="middle"><small>Default</small></th><th align="center" valign="middle"><small>Type / Domain</small></th><th align="center" valign="middle"><small>Description</small></th></tr>
+<tr><td align="center" valign="middle"><small><code>bank</code></small></td><td align="center" valign="middle"><small><code>0</code></small></td><td align="center" valign="middle"><small><code>[0, 127]</code></small></td><td align="center" valign="middle"><small>Parameter bank</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>maker</code></small></td><td align="center" valign="middle"><small><code>0</code></small></td><td align="center" valign="middle"><small><code>[0, 126]</code></small></td><td align="center" valign="middle"><small>Parameter maker</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>part</code></small></td><td align="center" valign="middle"><small><code>0</code></small></td><td align="center" valign="middle"><small><code>[0, 65535]</code></small></td><td align="center" valign="middle"><small>Parameter part</small></td></tr>
+<tr><td align="center" valign="middle"><small><code>rev</code></small></td><td align="center" valign="middle"><small><code>0</code></small></td><td align="center" valign="middle"><small><code>[0, 15]</code></small></td><td align="center" valign="middle"><small>Parameter rev</small></td></tr>
+</table>
+</div>
 
-- One hart; `hartsel` is WARL 0.
-- The Debug Module hands abstract commands to the hart through `core.regs` and `core.mem` instead of running a debug ROM on it. Access Register takes any `regno` with `aarsize` 2; Access Memory is 32-bit and physical, with `aampostincrement`.
-- There is no program buffer, so `postexec` and Quick Access answer `cmderr` 2.
-- The TAP runs on the system clock and oversamples TCK, TMS and TDI. The TCK period must be at least 8 system clock cycles.
-- A DMI access completes in its Update-DR cycle, so `dmistat` always reads 0 and `idle` is 0.
+<hr>
 
-Not implemented yet:
+<h3>Usage</h3>
 
-- the program buffer, Quick Access, system bus access, triggers and single step;
-- halt groups, hart arrays, more than one hart, authentication, `hartreset` and halt-on-reset;
-- a TAP clocked by TCK itself.
+```console
+$ ran lint rvdbg
+$ ran test rvdbg
+$ ran export rvdbg -f rdl
+```
 
-## References
+<hr>
 
-See [NOTICE](NOTICE).
+<h3>License</h3>
 
-## License
-
-任选其一：
-
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
-
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
-
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
