@@ -2,7 +2,7 @@ package Rvdbg;
 
 // rvdbg 的顶层：JTAG DTM 接调试模块。对外是 JTAG 四根线与给核的口，DMI 留在里面。
 // 两层照 imsic、rom：mkRvdbgOf 只要一个 IDCODE；mkRvdbg 是息壤例化的那一层，
-// 厂商号、零件号、修订号是清单的整数参数，与 archinfo 同名同范围，同一颗芯片两处报的是同一个数
+// 厂商号、零件号、修订号是清单的整数参数，与 ainfo 同名同范围，同一颗芯片两处报的是同一个数
 
 import RegIf::*;
 import Jep106::*;

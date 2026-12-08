@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   bump:
-    uses: Tape-Out/.github/.github/workflows/bump.yml@main
+    uses: Tape-Out/.github/.github/workflows/lock-sync.yml@main
     permissions:
       contents: write
       pull-requests: write

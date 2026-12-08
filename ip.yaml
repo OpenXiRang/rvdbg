@@ -24,7 +24,7 @@ contract:
     aw: 12
     dw: 32
 params:
-  # IDCODE 的厂商号、零件号、修订号（Debug Spec 6.1.3），与 archinfo 同名同范围，装配时给同一个数
+  # IDCODE 的厂商号、零件号、修订号（Debug Spec 6.1.3），与 ainfo 同名同范围，装配时给同一个数
   bank:
     type: int
     default: 0
